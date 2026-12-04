@@ -1,0 +1,68 @@
+AReno training config
+
+Algorithm
+---------
+  name              sft
+  default_loss      sft_loss_fn
+  requires_rollout  no
+
+Inputs
+------
+  ckpt            <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B
+                  -ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1
+  dataset_path    <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMHA
+                  aU/dataset.jsonl
+  model_hub       hf
+  dataset_loader  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-validation/dat
+                  aset_loader.py
+  reward_fn       n/a
+  reward_ckpt     none
+  agent_fn        none
+
+Runtime
+-------
+  world_size    1
+  tp_size       1
+  dp_size       1
+  devices       0
+  attn_backend  native
+  thinking      tokenizer default
+
+Rollout
+-------
+  batch_size           2
+  max_prompt_tokens    64
+  max_new_tokens       192
+  max_context_len      256
+  n_samples            n/a
+  max_running_prompts  n/a
+  sampling             n/a
+
+Training
+--------
+  max_steps                           1
+  sequence_parallel                   no (CLI; disabled for TP1)
+  mini_bs                             2
+  score_micro_bs                      8
+  gradient_accumulation_steps         1
+  qlora                               no
+  lora_rank                           4
+  lora_alpha                          16.0
+  lora_dropout                        0.0
+  lora_target_modules                 q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+  lora_adapter_path                   <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7sw
+                                      pB/pr-model-sft-EMHAaU/cce/checkpoints/step_000012
+  optimizer                           lr=0.0001, min_lr=1e-07, decay=cosine/1000, betas=(0.9,
+                                      0.999), weight_decay=0.01, adam_8bit=no, adam_4bit=no
+  optimizer_state_offload             none
+  optimizer_state_offload_dir         none
+  optimizer_state_offload_batch_size  1
+  grad_clip_norm                      1.0
+
+Outputs
+-------
+  save_path        <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMH
+                   AaU/resume/checkpoints
+  save_interval    1
+  metrics_log_dir  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMH
+                   AaU/resume/metrics

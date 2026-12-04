@@ -1,0 +1,86 @@
+AReno training config
+
+Algorithm
+---------
+  name              sft
+  default_loss      sft_loss_fn
+  requires_rollout  no
+
+Inputs
+------
+  ckpt            <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B
+                  -ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1
+  dataset_path    <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMHA
+                  aU/dataset.jsonl
+  model_hub       hf
+  dataset_loader  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-validation/dat
+                  aset_loader.py
+  reward_fn       n/a
+  reward_ckpt     none
+  agent_fn        none
+
+Runtime
+-------
+  world_size    1
+  tp_size       1
+  dp_size       1
+  devices       0
+  attn_backend  native
+  thinking      tokenizer default
+
+Rollout
+-------
+  batch_size           2
+  max_prompt_tokens    64
+  max_new_tokens       192
+  max_context_len      256
+  n_samples            n/a
+  max_running_prompts  n/a
+  sampling             n/a
+
+Training
+--------
+  max_steps                           1
+  sequence_parallel                   no (CLI; disabled for TP1)
+  mini_bs                             2
+  score_micro_bs                      8
+  gradient_accumulation_steps         1
+  qlora                               no
+  lora_rank                           4
+  lora_alpha                          16.0
+  lora_dropout                        0.0
+  lora_target_modules                 q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+  lora_adapter_path                   <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7sw
+                                      pB/pr-model-sft-EMHAaU/cce/checkpoints/step_000012
+  optimizer                           lr=0.0001, min_lr=1e-07, decay=cosine/1000, betas=(0.9,
+                                      0.999), weight_decay=0.01, adam_8bit=no, adam_4bit=no
+  optimizer_state_offload             none
+  optimizer_state_offload_dir         none
+  optimizer_state_offload_batch_size  1
+  grad_clip_norm                      1.0
+
+Outputs
+-------
+  save_path        <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMH
+                   AaU/resume/checkpoints
+  save_interval    1
+  metrics_log_dir  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMH
+                   AaU/resume/metrics
+<server-home>/anaconda3/envs/feddpa/lib/python3.10/site-packages/torch/__init__.py:1617: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:80.)
+  _C._set_float32_matmul_precision(precision)
+
+loading checkpoint:   0%|          | 0/29 [00:00<?, ?stage/s]
+loading checkpoint:  21%|██        | 6/29 [00:00<00:00, 59.02stage/s]
+loading checkpoint:  41%|████▏     | 12/29 [00:00<00:00, 55.24stage/s]
+loading checkpoint:  62%|██████▏   | 18/29 [00:00<00:00, 48.56stage/s]
+loading checkpoint:  79%|███████▉  | 23/29 [00:00<00:00, 47.40stage/s]
+loading checkpoint:  97%|█████████▋| 28/29 [00:00<00:00, 46.66stage/s]
+loading checkpoint: 100%|██████████| 29/29 [00:00<00:00, 48.62stage/s]
+2026-12-04 14:56:41 INFO areno.api.trainers.sft.SFTTrainer sft.py:68 - epoch=0 stage=epoch_start
+2026-12-04 14:56:41 INFO areno.api.trainers.sft.SFTTrainer sft.py:78 - epoch=0 step=0 role=policy stage=train_start rows=2
+2026-12-04 14:56:44 INFO areno.api.backend.cuda.backend backend.py:552 - time rollout=0.000000 train=3.327334 total=3.327417
+2026-12-04 14:56:44 INFO areno.api.trainers.sft.SFTTrainer sft.py:95 - epoch=0 step=0 role=policy stage=train_end rows=2
+2026-12-04 14:56:44 INFO areno.api.trainers.sft.SFTTrainer sft.py:97 - epoch=0 step=0 train_stats={'loss': 0.07331165671348572, 'adapter_version': 1, 'sft_loss': 0.07331165671348572, 'sft_target_tokens': 384.0, 'sft_logprob_mean': -0.07331165671348572, 'lr': 9.999975350683283e-05, 'sequence_parallel': 0.0, 'grad_norm': 0.24700447916984558, 'clipped_grad_norm': 0.24700447916984558, 'step_rollout_time_s': 0.0, 'step_train_time_s': 3.327796823985409, 'step_e2e_time_s': 3.3278106920188293, 'policy_train_wall_time_s': 3.3323432760080323}
+2026-12-04 14:56:44 INFO areno.api.trainers.sft.SFTTrainer sft.py:148 - epoch=0 step=0 stage=save_checkpoint_start path=<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMHAaU/resume/checkpoints/step_000001
+2026-12-04 14:56:44 INFO areno.api.trainers.sft.SFTTrainer sft.py:151 - epoch=0 step=0 stage=save_checkpoint_end path=<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-model-sft-EMHAaU/resume/checkpoints/step_000001
+2026-12-04 14:56:44 INFO areno.api.trainers.sft.SFTTrainer sft.py:101 - epoch=0 step=1 stage=max_steps_reached

@@ -1,0 +1,9 @@
+resume: 0 config(s) already done
+env: {"commit": "476b6393efabe0bbb6a26c119cc3b2fc7d49c712", "device": "NVIDIA GeForce RTX 4090", "total_mem_MiB": 24210, "torch": "2.9.0+cu128", "torch_cuda": "12.8", "triton": "3.5.0", "dtype_note": "fp32/bf16 as labelled"}
+
+=== S2-step t4096 h1024 v65536 fp32 ===
+  cce  median=  185.08 ms  alloc=  1312.1 MiB  reserved=  1318.0 MiB
+  ref  median=   48.44 ms  alloc=  3888.3 MiB  reserved=  4646.0 MiB
+  ratio alloc=0.337  time=3.821
+
+wrote <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/synthetic/S2-step-4096-1024-65536-fp32-r1/result.json (1 configs)

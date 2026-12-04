@@ -1,0 +1,54 @@
+[
+  {
+    "tokens": 4096,
+    "hidden": 1024,
+    "vocab": 32768,
+    "dtype": "torch.bfloat16",
+    "full_logits_bytes": 268435456,
+    "cce": {
+      "allocations_recorded": 34,
+      "largest_allocation_bytes": 134217728,
+      "full_logits_size_or_larger": []
+    },
+    "dense": {
+      "allocations_recorded": 19,
+      "largest_allocation_bytes": 536870912,
+      "full_logits_size_or_larger": [
+        268435456,
+        268435456,
+        536870912,
+        536870912,
+        536870912,
+        536870912,
+        536870912,
+        536870912
+      ]
+    }
+  },
+  {
+    "tokens": 4096,
+    "hidden": 1024,
+    "vocab": 65536,
+    "dtype": "torch.bfloat16",
+    "full_logits_bytes": 536870912,
+    "cce": {
+      "allocations_recorded": 34,
+      "largest_allocation_bytes": 268435456,
+      "full_logits_size_or_larger": []
+    },
+    "dense": {
+      "allocations_recorded": 17,
+      "largest_allocation_bytes": 1073741824,
+      "full_logits_size_or_larger": [
+        536870912,
+        536870912,
+        1073741824,
+        1073741824,
+        1073741824,
+        1073741824,
+        1073741824,
+        1073741824
+      ]
+    }
+  }
+]

@@ -1,0 +1,75 @@
+diff --git a/areno/accel/kernels/cce.py b/areno/accel/kernels/cce.py
+index 62c6489..d7b2c8c 100644
+--- a/areno/accel/kernels/cce.py
++++ b/areno/accel/kernels/cce.py
+@@ -94,8 +94,10 @@ def backward_kernel(
+     lse = tl.load(LSE + rows, rows < N, other=0)
+     grad = tl.load(Grad + rows, rows < N, other=0)
+     labels = tl.load(Labels + rows, rows < N, other=-1) - START
+-    dl = (-tl.exp(logits - lse[:, None]) * grad[:, None]).to(X.dtype.element_ty)
+-    dl = (dl.to(tl.float32) + tl.where(cols[None, :] == labels[:, None], grad[:, None], 0.0)).to(X.dtype.element_ty)
++    probs = tl.exp(logits - lse[:, None])
++    target = (cols[None, :] == labels[:, None]).to(tl.float32)
++    # Form the residual in FP32 before rounding the gradient for the matmuls.
++    dl = ((target - probs) * grad[:, None]).to(X.dtype.element_ty)
+     if CAP > 0:
+         dl = (dl.to(tl.float32) * CAP).to(X.dtype.element_ty)
+         dl = (dl.to(tl.float32) * (1.0 - tanh * tanh)).to(X.dtype.element_ty)
+diff --git a/tests/test_cce.py b/tests/test_cce.py
+index 313d5a0..ccea58e 100644
+--- a/tests/test_cce.py
++++ b/tests/test_cce.py
+@@ -42,6 +42,25 @@ def test_cce_outputs_and_all_gradients(dtype, cap, train_weight):
+         torch.testing.assert_close(grad, ref, atol=atol, rtol=rtol)
+ 
+ 
++@pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float16])
++@pytest.mark.parametrize("target_logit", [7.0, 20.0])
++def test_cce_high_confidence_target_gradient(dtype, target_logit):
++    x = torch.tensor([[1.0]], device="cuda", dtype=dtype, requires_grad=True)
++    w = torch.tensor([[target_logit], [0.0]], device="cuda", dtype=dtype, requires_grad=True)
++    labels = torch.tensor([0], device="cuda")
++    # The upstream weight rounds differently in FP16 and BF16.
++    upstream = torch.tensor([1.003], device="cuda", dtype=torch.float32)
++    expected = reference(x, w, labels, 0)
++    actual = cut_logprobs(x, w, labels)
++
++    expected_grads = torch.autograd.grad(expected, (x, w), upstream)
++    actual_grads = torch.autograd.grad(actual, (x, w), upstream)
++
++    torch.testing.assert_close(actual, expected, atol=1e-6, rtol=1e-3)
++    for actual_grad, expected_grad in zip(actual_grads, expected_grads, strict=True):
++        torch.testing.assert_close(actual_grad, expected_grad, atol=1e-7, rtol=1e-2)
++
++
+ def test_cce_noncontiguous_empty_and_graph():
+     torch.manual_seed(42)
+     x = torch.randn(64, 8, device="cuda").T.requires_grad_()
+diff --git a/tests/test_moe_sequence_parallel_cpu.py b/tests/test_moe_sequence_parallel_cpu.py
+index d871e57..0fba910 100644
+--- a/tests/test_moe_sequence_parallel_cpu.py
++++ b/tests/test_moe_sequence_parallel_cpu.py
+@@ -45,6 +45,7 @@ def test_qwen3_moe_gathers_before_routing_and_scatters_complete_expert_output(mo
+         gate=torch.zeros((2, 2)),
+         top_k=1,
+         norm_topk_prob=True,
++        routing_layer_slot=0,
+         training=True,
+         experts=lambda flat, indices, weights: flat * 2,
+     )
+@@ -82,6 +83,7 @@ def test_qwen35_moe_gathers_once_and_scatters_complete_output(monkeypatch):
+         gate=torch.zeros((2, 2)),
+         top_k=1,
+         norm_topk_prob=True,
++        routing_layer_slot=0,
+         training=True,
+         experts=lambda flat, indices, weights: flat * 2,
+         shared_expert=shared_expert,
+@@ -145,6 +147,7 @@ def test_bailing_router_load_ignores_alignment_tokens(monkeypatch):
+         gate = SimpleNamespace(
+             weight=torch.zeros((2, 2)),
+             num_experts=2,
++            routing_layer_slot=0,
+             local_tokens_per_expert=torch.zeros(2),
+             _forward_grouped_topk=lambda logits: (topk_idx, topk_weight),
+         )

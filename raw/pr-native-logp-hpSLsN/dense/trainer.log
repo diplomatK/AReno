@@ -1,0 +1,112 @@
+AReno training config
+
+Algorithm
+---------
+  name              grpo
+  default_loss      grpo_loss_fn
+  requires_rollout  yes
+
+Inputs
+------
+  ckpt            <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B
+                  -ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1
+  dataset_path    <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hp
+                  SLsN/rl-prompts.jsonl
+  model_hub       hf
+  dataset_loader  none
+  reward_fn       <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-validation/rew
+                  ard.py
+  reward_ckpt     none
+  agent_fn        none
+
+Runtime
+-------
+  world_size    1
+  tp_size       1
+  dp_size       1
+  devices       0
+  attn_backend  native
+  thinking      False
+
+Rollout
+-------
+  batch_size           1
+  max_prompt_tokens    96
+  max_new_tokens       12
+  max_context_len      128
+  topology             shared with train engine
+  policy_sync          shared weights
+  n_samples            2
+  max_running_prompts  2
+  sampling             greedy=no, temperature=1.0, top_k=-1, top_p=1.0
+
+Training
+--------
+  max_steps                           3
+  sequence_parallel                   no (CLI; disabled for TP1)
+  mini_bs                             2
+  score_micro_bs                      8
+  gradient_accumulation_steps         1
+  qlora                               no
+  lora_rank                           4
+  lora_alpha                          16.0
+  lora_dropout                        0.0
+  lora_target_modules                 q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+  lora_adapter_path                   none
+  optimizer                           lr=0.0001, min_lr=1e-07, decay=cosine/1000, betas=(0.9,
+                                      0.999), weight_decay=0.01, adam_8bit=no, adam_4bit=no
+  optimizer_state_offload             none
+  optimizer_state_offload_dir         none
+  optimizer_state_offload_batch_size  1
+  grad_clip_norm                      1.0
+
+Outputs
+-------
+  save_path        <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-h
+                   pSLsN/dense/checkpoints
+  save_interval    3
+  metrics_log_dir  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-h
+                   pSLsN/dense/metrics
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 3 examples [00:00, 879.19 examples/s]
+<server-home>/anaconda3/envs/feddpa/lib/python3.10/site-packages/torch/__init__.py:1617: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:80.)
+  _C._set_float32_matmul_precision(precision)
+
+loading checkpoint:   0%|          | 0/29 [00:00<?, ?stage/s]
+loading checkpoint:  24%|██▍       | 7/29 [00:00<00:00, 69.47stage/s]
+loading checkpoint:  48%|████▊     | 14/29 [00:00<00:00, 52.83stage/s]
+loading checkpoint:  69%|██████▉   | 20/29 [00:00<00:00, 46.07stage/s]
+loading checkpoint:  86%|████████▌ | 25/29 [00:00<00:00, 42.77stage/s]
+loading checkpoint: 100%|██████████| 29/29 [00:00<00:00, 44.80stage/s]
+2026-12-04 14:57:11 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:176 - epoch=0 stage=epoch_start
+2026-12-04 14:57:11 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:186 - epoch=0 step=0 role=policy stage=rollout_start
+2026-12-04 14:57:29 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:202 - epoch=0 step=0 role=policy stage=rollout_end
+2026-12-04 14:57:29 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:720 - rollout_completion={"kind": "rollout", "epoch": 0, "step": 0, "prompt_idx": 0, "sample_idx": 0, "prompt": "What is two plus two? Reply with only the digit.", "decoded_prompt": "<|im_start|>user\nWhat is two plus two? Reply with only the digit.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", "completion": "2<|im_end|>", "source_record": {"prompt": "What is two plus two? Reply with only the digit."}, "prompt_tokens": [151644, 872, 198, 3838, 374, 1378, 5519, 1378, 30, 17841, 448, 1172, 279, 15723, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271], "response_tokens": [17, 151645]}
+2026-12-04 14:57:29 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:213 - epoch=0 step=0 metric=reward_mean value=0.000000
+2026-12-04 14:57:29 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:218 - epoch=0 step=0 metric=rollout_logprob_mean value=-0.006507
+2026-12-04 14:57:29 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:242 - epoch=0 step=0 role=policy stage=train_start
+2026-12-04 14:57:30 INFO areno.api.backend.cuda.backend backend.py:552 - time rollout=0.000000 train=1.009738 total=18.240064
+2026-12-04 14:57:30 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:256 - epoch=0 step=0 role=policy stage=train_end
+2026-12-04 14:57:30 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:258 - epoch=0 step=0 train_stats={'loss': 0.0, 'adapter_version': 1, 'policy_loss': 0.0, 'total_loss': 0.0, 'advantage_mean': 0.0, 'response_len': 2.0, 'rollout_logprobs_mean': -0.006506919860839844, 'train_logprobs_mean': -0.005698204040527344, 'logp_diff_mean': -0.0008087158203125, 'logp_abs_diff_mean': 0.001148223876953125, 'lr': 9.999975350683283e-05, 'sequence_parallel': 0.0, 'grad_norm': 0.0, 'clipped_grad_norm': 0.0, 'ratio_mean': 1.0, 'ratio_std': 0.0, 'step_rollout_time_s': 17.230187253037002, 'step_train_time_s': 1.0100827199639753, 'step_e2e_time_s': 18.24317902995972, 'policy_train_wall_time_s': 1.0140549879870377}
+2026-12-04 14:57:30 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:186 - epoch=0 step=1 role=policy stage=rollout_start
+2026-12-04 14:57:32 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:202 - epoch=0 step=1 role=policy stage=rollout_end
+2026-12-04 14:57:32 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:720 - rollout_completion={"kind": "rollout", "epoch": 0, "step": 1, "prompt_idx": 0, "sample_idx": 0, "prompt": "Write the number seven in English. Keep your answer to one word.", "decoded_prompt": "<|im_start|>user\nWrite the number seven in English. Keep your answer to one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", "completion": "seven<|im_end|>", "source_record": {"prompt": "Write the number seven in English. Keep your answer to one word."}, "prompt_tokens": [151644, 872, 198, 7985, 279, 1372, 8094, 304, 6364, 13, 13655, 697, 4226, 311, 825, 3409, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271], "response_tokens": [80185, 151645]}
+2026-12-04 14:57:32 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:213 - epoch=0 step=1 metric=reward_mean value=1.000000
+2026-12-04 14:57:32 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:218 - epoch=0 step=1 metric=rollout_logprob_mean value=-0.013882
+2026-12-04 14:57:32 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:242 - epoch=0 step=1 role=policy stage=train_start
+2026-12-04 14:57:33 INFO areno.api.backend.cuda.backend backend.py:552 - time rollout=0.000000 train=0.638073 total=3.199790
+2026-12-04 14:57:33 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:256 - epoch=0 step=1 role=policy stage=train_end
+2026-12-04 14:57:33 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:258 - epoch=0 step=1 train_stats={'loss': 0.0, 'adapter_version': 2, 'policy_loss': 0.0, 'total_loss': 0.0, 'advantage_mean': 0.0, 'response_len': 2.0, 'rollout_logprobs_mean': -0.013881683349609375, 'train_logprobs_mean': -0.015612602233886719, 'logp_diff_mean': 0.0017309188842773438, 'logp_abs_diff_mean': 0.0017328262329101562, 'lr': 9.999901402976405e-05, 'sequence_parallel': 0.0, 'grad_norm': 0.0, 'clipped_grad_norm': 0.0, 'ratio_mean': 1.0, 'ratio_std': 0.0, 'step_rollout_time_s': 2.5607703629648313, 'step_train_time_s': 0.6384039159747772, 'step_e2e_time_s': 3.201529393030796, 'policy_train_wall_time_s': 0.6420179569977336}
+2026-12-04 14:57:33 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:186 - epoch=0 step=2 role=policy stage=rollout_start
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:202 - epoch=0 step=2 role=policy stage=rollout_end
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:720 - rollout_completion={"kind": "rollout", "epoch": 0, "step": 2, "prompt_idx": 0, "sample_idx": 0, "prompt": "Which digit comes after 3? Reply with only that digit.", "decoded_prompt": "<|im_start|>user\nWhich digit comes after 3? Reply with only that digit.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", "completion": "The digit that comes after 3 is **4**.", "source_record": {"prompt": "Which digit comes after 3? Reply with only that digit."}, "prompt_tokens": [151644, 872, 198, 23085, 15723, 4041, 1283, 220, 18, 30, 17841, 448, 1172, 429, 15723, 13, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271], "response_tokens": [785, 15723, 429, 4041, 1283, 220, 18, 374, 3070, 19, 334, 13]}
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:213 - epoch=0 step=2 metric=reward_mean value=1.000000
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:218 - epoch=0 step=2 metric=rollout_logprob_mean value=-0.076954
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:242 - epoch=0 step=2 role=policy stage=train_start
+2026-12-04 14:57:35 INFO areno.api.backend.cuda.backend backend.py:552 - time rollout=0.000000 train=0.621305 total=2.715031
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:256 - epoch=0 step=2 role=policy stage=train_end
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:258 - epoch=0 step=2 train_stats={'loss': 0.0, 'adapter_version': 3, 'policy_loss': 0.0, 'total_loss': 0.0, 'advantage_mean': 0.0, 'response_len': 12.0, 'rollout_logprobs_mean': -0.07695364952087402, 'train_logprobs_mean': -0.07778366655111313, 'logp_diff_mean': 0.0008300145273096859, 'logp_abs_diff_mean': 0.0013650258770212531, 'lr': 9.999778157609205e-05, 'sequence_parallel': 0.0, 'grad_norm': 0.0, 'clipped_grad_norm': 0.0, 'ratio_mean': 1.0, 'ratio_std': 0.0, 'step_rollout_time_s': 2.0928174479631707, 'step_train_time_s': 0.6216337750083767, 'step_e2e_time_s': 2.716900453029666, 'policy_train_wall_time_s': 0.6262274869950488}
+2026-12-04 14:57:35 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:839 - epoch=0 step=2 stage=save_checkpoint_start path=<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hpSLsN/dense/checkpoints/step_000003
+2026-12-04 14:57:36 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:844 - epoch=0 step=2 stage=save_checkpoint_end path=<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hpSLsN/dense/checkpoints/step_000003
+2026-12-04 14:57:36 INFO areno.api.trainers.policy_only.PolicyOnlyTrainer policy_only.py:262 - epoch=0 step=3 stage=max_steps_reached

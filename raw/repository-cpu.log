@@ -1,0 +1,73 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+.................................................................... [ 31%]
+...................................................................... [ 36%]
+........................................................................ [ 40%]
+.................................................sss.................... [ 45%]
+........................................................................ [ 49%]
+..............sssssssss...........ssss.................................. [ 54%]
+........................................................................ [ 58%]
+..................................sssss................................. [ 63%]
+........................................................................ [ 67%]
+.................................................................ssssss. [ 72%]
+..............................................ss........................ [ 76%]
+.............ss......................................................... [ 81%]
+..........................................................s.......ss.... [ 86%]
+.................................................................. [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=============================== warnings summary ===============================
+tests/test_cce_cpu.py: 2 warnings
+tests/test_phi4mm_adapter_cpu.py: 2 warnings
+tests/test_phi4mm_vision_cpu.py: 2 warnings
+tests/test_qlora_cpu.py: 6 warnings
+tests/test_qwen35_unfreeze_cpu.py: 8 warnings
+  <server-home>/anaconda3/envs/feddpa/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py:1044: UserWarning: Set seed for `npu` device does not take effect, please add API's `_is_in_bad_fork` and `manual_seed_all` to `npu` device module.
+    return fn(*args, **kwargs)
+
+tests/test_config_data_cpu.py::ConfigAndDataTest::test_engine_config_allows_replicated_kv_lora_targets
+  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/src/areno/engine/config.py:367: RuntimeWarning: routed-expert LoRA uses grouped execution during rollout; falling back to eager decode.
+    self.runtime.resolve_eager_decode(model=self.model, lora=self.lora)
+
+tests/test_serve_cli_cpu.py::test_create_app_passes_eager_decode_runtime_config
+tests/test_serve_cli_cpu.py::test_create_app_can_disable_chat_template_thinking
+tests/test_serve_cli_cpu.py::test_npu_serve_preserves_attention_choice_without_coordinator_probes[native]
+tests/test_serve_cli_cpu.py::test_npu_serve_preserves_attention_choice_without_coordinator_probes[flash]
+tests/test_serve_cli_cpu.py::test_create_app_falls_back_to_native_for_flash_unsupported_model
+  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/src/areno/cli/serve.py:416: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/test_serve_cli_cpu.py: 10 warnings
+  <server-home>/anaconda3/envs/feddpa/lib/python3.10/site-packages/fastapi/applications.py:4580: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/test_serve_cli_cpu.py::test_create_app_passes_eager_decode_runtime_config
+tests/test_serve_cli_cpu.py::test_create_app_can_disable_chat_template_thinking
+tests/test_serve_cli_cpu.py::test_npu_serve_preserves_attention_choice_without_coordinator_probes[native]
+tests/test_serve_cli_cpu.py::test_npu_serve_preserves_attention_choice_without_coordinator_probes[flash]
+tests/test_serve_cli_cpu.py::test_create_app_falls_back_to_native_for_flash_unsupported_model
+  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/src/areno/cli/serve.py:426: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1549 passed, 34 skipped, 2224 deselected, 41 warnings, 12 subtests passed in 207.68s (0:03:27)

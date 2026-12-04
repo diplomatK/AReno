@@ -1,0 +1,347 @@
+{
+  "kind": "train",
+  "pid": 558542,
+  "summary_text": "AReno training config\n\nAlgorithm\n---------\n  name              grpo\n  default_loss      grpo_loss_fn\n  requires_rollout  yes\n\nInputs\n------\n  ckpt            <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B\n                  -ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1\n  dataset_path    <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hp\n                  SLsN/rl-prompts.jsonl\n  model_hub       hf\n  dataset_loader  none\n  reward_fn       <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-validation/rew\n                  ard.py\n  reward_ckpt     none\n  agent_fn        none\n\nRuntime\n-------\n  world_size    1\n  tp_size       1\n  dp_size       1\n  devices       0\n  attn_backend  native\n  thinking      False\n\nRollout\n-------\n  batch_size           1\n  max_prompt_tokens    96\n  max_new_tokens       12\n  max_context_len      128\n  topology             shared with train engine\n  policy_sync          shared weights\n  n_samples            2\n  max_running_prompts  2\n  sampling             greedy=no, temperature=1.0, top_k=-1, top_p=1.0\n\nTraining\n--------\n  max_steps                           3\n  sequence_parallel                   no (CLI; disabled for TP1)\n  mini_bs                             2\n  score_micro_bs                      8\n  gradient_accumulation_steps         1\n  qlora                               no\n  lora_rank                           4\n  lora_alpha                          16.0\n  lora_dropout                        0.0\n  lora_target_modules                 q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj\n  lora_adapter_path                   none\n  optimizer                           lr=0.0001, min_lr=1e-07, decay=cosine/1000, betas=(0.9,\n                                      0.999), weight_decay=0.01, adam_8bit=no, adam_4bit=no\n  optimizer_state_offload             none\n  optimizer_state_offload_dir         none\n  optimizer_state_offload_batch_size  1\n  grad_clip_norm                      1.0\n\nOutputs\n-------\n  save_path        <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-h\n                   pSLsN/cce/checkpoints\n  save_interval    3\n  metrics_log_dir  <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-h\n                   pSLsN/cce/metrics",
+  "settings": {
+    "sections": [
+      {
+        "title": "Basic",
+        "items": [
+          {
+            "key": "algo",
+            "value": "grpo"
+          },
+          {
+            "key": "ckpt",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B-ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1"
+          },
+          {
+            "key": "dataset_path",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hpSLsN/rl-prompts.jsonl"
+          },
+          {
+            "key": "model_hub",
+            "value": "hf"
+          },
+          {
+            "key": "dataset_loader_fn",
+            "value": null
+          },
+          {
+            "key": "epochs",
+            "value": 1
+          },
+          {
+            "key": "max_steps",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "Runtime",
+        "items": [
+          {
+            "key": "world_size",
+            "value": 1
+          },
+          {
+            "key": "tp_size",
+            "value": 1
+          },
+          {
+            "key": "sequence_parallel",
+            "value": false
+          },
+          {
+            "key": "attn_backend",
+            "value": "native"
+          },
+          {
+            "key": "eager_decode",
+            "value": true
+          },
+          {
+            "key": "activation_checkpointing",
+            "value": true
+          },
+          {
+            "key": "cce",
+            "value": true
+          },
+          {
+            "key": "keep_rollout_state",
+            "value": true
+          },
+          {
+            "key": "optimizer_state_offload",
+            "value": "none"
+          },
+          {
+            "key": "optimizer_state_offload_dir",
+            "value": null
+          },
+          {
+            "key": "optimizer_state_offload_batch_size",
+            "value": 1
+          },
+          {
+            "key": "chat_template_enable_thinking",
+            "value": false
+          }
+        ]
+      },
+      {
+        "title": "Rollout",
+        "items": [
+          {
+            "key": "batch_size",
+            "value": 1
+          },
+          {
+            "key": "n_samples",
+            "value": 2
+          },
+          {
+            "key": "max_running_prompts",
+            "value": 2
+          },
+          {
+            "key": "max_prompt_tokens",
+            "value": 96
+          },
+          {
+            "key": "max_new_tokens",
+            "value": 12
+          },
+          {
+            "key": "max_context_len",
+            "value": 128
+          },
+          {
+            "key": "greedy",
+            "value": false
+          },
+          {
+            "key": "temperature",
+            "value": 1.0
+          },
+          {
+            "key": "top_k",
+            "value": -1
+          },
+          {
+            "key": "top_p",
+            "value": 1.0
+          },
+          {
+            "key": "agent_fn",
+            "value": null
+          },
+          {
+            "key": "train_tool_results",
+            "value": false
+          },
+          {
+            "key": "reward_fn_path",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-validation/reward.py"
+          },
+          {
+            "key": "resolved_max_running_prompts",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "title": "Train",
+        "items": [
+          {
+            "key": "mini_bs",
+            "value": 2
+          },
+          {
+            "key": "score_micro_bs",
+            "value": 8
+          },
+          {
+            "key": "gradient_accumulation_steps",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "title": "Optimizer",
+        "items": [
+          {
+            "key": "optimizer_lr",
+            "value": 0.0001
+          },
+          {
+            "key": "optimizer_min_lr",
+            "value": 1e-07
+          },
+          {
+            "key": "lr_decay_steps",
+            "value": 1000
+          },
+          {
+            "key": "lr_decay_style",
+            "value": "cosine"
+          },
+          {
+            "key": "optimizer_beta1",
+            "value": 0.9
+          },
+          {
+            "key": "optimizer_beta2",
+            "value": 0.999
+          },
+          {
+            "key": "weight_decay",
+            "value": 0.01
+          },
+          {
+            "key": "grad_clip_norm",
+            "value": 1.0
+          },
+          {
+            "key": "adam_8bit",
+            "value": false
+          },
+          {
+            "key": "adam_4bit",
+            "value": false
+          }
+        ]
+      },
+      {
+        "title": "Roles and loss",
+        "items": [
+          {
+            "key": "gspo_clip_eps",
+            "value": 0.0003
+          },
+          {
+            "key": "grpo_clip_eps",
+            "value": 0.2
+          }
+        ]
+      },
+      {
+        "title": "Checkpoint",
+        "items": [
+          {
+            "key": "save_path",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hpSLsN/cce/checkpoints"
+          },
+          {
+            "key": "save_interval",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "title": "Observability",
+        "items": [
+          {
+            "key": "metrics_log_dir",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/pr-native-logp-hpSLsN/cce/metrics"
+          }
+        ]
+      },
+      {
+        "title": "Other",
+        "items": [
+          {
+            "key": "backend",
+            "value": "cuda"
+          },
+          {
+            "key": "base_model_name_or_path",
+            "value": "<server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/models/Qwen3-0.6B-ms-09b42cad3d112e832108974449ccb5e8e0f5b5d1"
+          },
+          {
+            "key": "train_devices",
+            "value": [
+              0
+            ]
+          },
+          {
+            "key": "unfreeze_multimodal_tower",
+            "value": false
+          },
+          {
+            "key": "unfreeze_multimodal_projector",
+            "value": false
+          },
+          {
+            "key": "multimodal_tower_lr",
+            "value": null
+          },
+          {
+            "key": "multimodal_tower_min_lr",
+            "value": null
+          },
+          {
+            "key": "multimodal_tower_lr_decay_steps",
+            "value": null
+          },
+          {
+            "key": "multimodal_tower_lr_decay_style",
+            "value": null
+          },
+          {
+            "key": "multimodal_projector_lr",
+            "value": null
+          },
+          {
+            "key": "multimodal_projector_min_lr",
+            "value": null
+          },
+          {
+            "key": "multimodal_projector_lr_decay_steps",
+            "value": null
+          },
+          {
+            "key": "multimodal_projector_lr_decay_style",
+            "value": null
+          },
+          {
+            "key": "lora",
+            "value": {
+              "rank": 4,
+              "alpha": 16.0,
+              "dropout": 0.0,
+              "target_modules": [
+                "q_proj",
+                "k_proj",
+                "v_proj",
+                "o_proj",
+                "gate_proj",
+                "up_proj",
+                "down_proj"
+              ],
+              "adapter_path": null,
+              "qlora": false
+            }
+          },
+          {
+            "key": "reference_mode",
+            "value": "independent"
+          },
+          {
+            "key": "rollout_tp_size",
+            "value": null
+          },
+          {
+            "key": "rollout_devices",
+            "value": null
+          },
+          {
+            "key": "policy_sync_bucket_mb",
+            "value": 64
+          }
+        ]
+      }
+    ]
+  }
+}

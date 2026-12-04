@@ -1,0 +1,66 @@
+{
+  "env": {
+    "commit": "476b6393efabe0bbb6a26c119cc3b2fc7d49c712",
+    "device": "NVIDIA GeForce RTX 4090",
+    "total_mem_MiB": 24210,
+    "torch": "2.9.0+cu128",
+    "torch_cuda": "12.8",
+    "triton": "3.5.0",
+    "dtype_note": "fp32/bf16 as labelled"
+  },
+  "rows": [
+    {
+      "suite": "S1-head",
+      "tokens": 4096,
+      "hidden": 1024,
+      "vocab": 65536,
+      "dtype": "bf16",
+      "cce": {
+        "warmup": 2,
+        "iters": 10,
+        "median_ms": 100.01049100537784,
+        "mean_ms": 100.02368050045334,
+        "min_ms": 99.86175101948902,
+        "max_ms": 100.21529800724238,
+        "peak_alloc_MiB": 544.0634765625,
+        "peak_reserved_MiB": 658.0,
+        "per_iter_ms": [
+          100.129,
+          100.119,
+          99.998,
+          99.99,
+          100.067,
+          100.022,
+          100.215,
+          99.931,
+          99.902,
+          99.862
+        ]
+      },
+      "ref": {
+        "warmup": 2,
+        "iters": 10,
+        "median_ms": 47.55763697903603,
+        "mean_ms": 47.50203919829801,
+        "min_ms": 46.09096795320511,
+        "max_ms": 48.48061903612688,
+        "peak_alloc_MiB": 3496.2978515625,
+        "peak_reserved_MiB": 4370.0,
+        "per_iter_ms": [
+          48.481,
+          47.394,
+          48.002,
+          47.447,
+          47.519,
+          47.596,
+          46.091,
+          48.322,
+          47.829,
+          46.34
+        ]
+      },
+      "alloc_ratio_cce_over_ref": 0.15561130649076632,
+      "time_ratio_cce_over_ref": 2.102932301902713
+    }
+  ]
+}

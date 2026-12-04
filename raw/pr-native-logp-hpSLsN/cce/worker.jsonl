@@ -1,0 +1,3 @@
+{"rank": 0, "worker_seconds": 2.4229623900027946, "peak_allocated_bytes": 2828281344, "peak_reserved_bytes": 2837446656, "cce_calls": 1, "dense_calls": 0}
+{"rank": 0, "worker_seconds": 1.4390463400632143, "peak_allocated_bytes": 2828494336, "peak_reserved_bytes": 2875195392, "cce_calls": 1, "dense_calls": 0}
+{"rank": 0, "worker_seconds": 1.307499047019519, "peak_allocated_bytes": 2829544960, "peak_reserved_bytes": 2858418176, "cce_calls": 1, "dense_calls": 0}

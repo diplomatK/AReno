@@ -1,0 +1,2 @@
+index, name, driver_version, memory.total [MiB], memory.free [MiB], utilization.gpu [%]
+3, NVIDIA GeForce RTX 4090, 550.144.03, 24564 MiB, 19838 MiB, 0 %

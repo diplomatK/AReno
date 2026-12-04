@@ -1,0 +1,4 @@
+dense steps 12 {'step_time_s_median': 0.6239129150053486, 'input_tokens_per_s': 831.8100080200896, 'target_tokens_per_s': 623.8575060150672, 'peak_allocated_MiB': 3149.63232421875, 'peak_reserved_MiB': 3464.0}
+cce steps 12 {'step_time_s_median': 0.5449649345246144, 'input_tokens_per_s': 950.4064133744735, 'target_tokens_per_s': 712.8048100308552, 'peak_allocated_MiB': 2677.62548828125, 'peak_reserved_MiB': 2700.0}
+resume steps 1 {}
+resume_updated_tensors 392 maximum_step_loss_abs_diff 0.0031423941254615784

@@ -1,0 +1,9 @@
+resume: 0 config(s) already done
+env: {"commit": "476b6393efabe0bbb6a26c119cc3b2fc7d49c712", "device": "NVIDIA GeForce RTX 4090", "total_mem_MiB": 24210, "torch": "2.9.0+cu128", "torch_cuda": "12.8", "triton": "3.5.0", "dtype_note": "fp32/bf16 as labelled"}
+
+=== S1-head t4096 h1024 v32768 bf16 ===
+  cce  median=   50.13 ms  alloc=   288.1 MiB  reserved=   340.0 MiB
+  ref  median=   22.28 ms  alloc=  1768.3 MiB  reserved=  2194.0 MiB
+  ratio alloc=0.163  time=2.250
+
+wrote <server-workspace>/areno-cce-20261203/pr-gradient-fix-s7swpB/synthetic/S1-head-4096-1024-32768-bf16-r1/result.json (1 configs)
