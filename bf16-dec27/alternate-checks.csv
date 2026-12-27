@@ -1,0 +1,3 @@
+run,samples,worker_samples,foreign_samples,finite_tensors
+bf16-ABBA-after,62,50,0,392
+bf16-BAAB-after,60,46,0,392
