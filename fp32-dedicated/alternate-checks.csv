@@ -1,0 +1,3 @@
+run,samples,worker_samples,foreign_samples,finite_tensors
+fp32-ABBA-after,59,44,0,392
+fp32-BAAB-after,60,47,0,392
