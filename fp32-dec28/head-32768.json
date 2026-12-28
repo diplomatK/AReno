@@ -1,0 +1,20 @@
+{
+  "shape": {
+    "tokens": 4096,
+    "hidden": 1024,
+    "vocab": 32768,
+    "dtype": "float32"
+  },
+  "torch": "2.9.0+cu128",
+  "device": "NVIDIA GeForce RTX 4090",
+  "materialized": {
+    "seconds_per_step": 0.020673394668847322,
+    "peak_extra_mib": 1536.0166015625
+  },
+  "cce": {
+    "seconds_per_step": 0.04765024067213138,
+    "peak_extra_mib": 16.0634765625
+  },
+  "logprob_max_abs": 3.814697265625e-06,
+  "gradient_max_abs": 4.147295840084553e-10
+}
