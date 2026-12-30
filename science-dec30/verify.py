@@ -14,7 +14,9 @@ def collect(folder, version):
     path = folder / version
     precision = "bf16" if version.startswith("bf") else "fp32"
     dense = "dense" in version
-    n = 2 if version.startswith("resume") else 12
+    sequence = version.removeprefix("new")
+    mixed = sequence in ("ABBA", "BAAB")
+    n = 84 if mixed else 2 if version.startswith("resume") else 12
     log = (path / "trainer.log").read_text()
     assert "stage=save_checkpoint_end" in log and f"step={n} stage=max_steps_reached" in log
     stats = [ast.literal_eval(line.split("train_stats=", 1)[1])
@@ -31,6 +33,8 @@ def collect(folder, version):
     dtype = "torch.float32" if precision == "fp32" else "torch.bfloat16"
     records = []
     for step, (s, m) in enumerate(zip(stats, measurements), 1):
+        if mixed:
+            assert m["call"] == step and m["arm"] == sequence[(step-1)%4]
         assert s["adapter_version"] == step
         assert s["sft_target_tokens"] == 384 and m["input_tokens"] == 512
         assert m["cce_calls"] == int(not dense) and m["dense_calls"] == int(dense)
@@ -44,7 +48,7 @@ def collect(folder, version):
             assert math.isfinite(s[key])
         assert s["policy_train_wall_time_s"] > 0
         records.append(dict(
-            precision=precision, batch_sha256=m["sha256"], step=step,
+            run=version, precision=precision, batch_sha256=m["sha256"], step=step,
             arm=m.get("arm", version), seconds=s["policy_train_wall_time_s"],
             loss=s["loss"], grad_norm=s["grad_norm"], target_tokens=s["sft_target_tokens"],
             inputs=m["input_tokens"], worker_seconds=m["worker_seconds"],
@@ -64,7 +68,28 @@ def collect(folder, version):
     return records, audit, tensors
 
 
+def export_mixed(root):
+    with (root/"paired.csv").open("w", newline="") as out:
+        for seq in ("ABBA", "BAAB"):
+            records, audit, _ = collect(root, "new"+seq)
+            print(audit)
+            if seq == "ABBA":
+                writer = csv.DictWriter(out, fieldnames=records[0], lineterminator="\n")
+                writer.writeheader()
+            writer.writerows(records)
+    log = (root/"newprobe/trainer.log").read_text()
+    probes = [line.split()[1:] for line in log.splitlines() if line.startswith("TRIGGER ")]
+    assert len(probes) == 12
+    with (root/"triggers.csv").open("w", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["rows", "flagged", "blocks", "replayed"])
+        writer.writerows(probes)
+
+
 root = Path(sys.argv[1])
+if sys.argv[2] == "paired":
+    export_mixed(root)
+    sys.exit(0)
 runs = {}
 audits = []
 for arm in sys.argv[2:]:
