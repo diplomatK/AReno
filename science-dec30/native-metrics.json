@@ -1,0 +1,62 @@
+{
+  "dense": {
+    "train/logp_abs_diff_mean": [
+      {
+        "step": 0,
+        "value": 0.001148223876953125
+      },
+      {
+        "step": 1,
+        "value": 0.0017328262329101562
+      },
+      {
+        "step": 2,
+        "value": 0.02814880944788456
+      }
+    ],
+    "rollout/rewards_mean": [
+      {
+        "step": 0,
+        "value": 0.0
+      },
+      {
+        "step": 1,
+        "value": 1.0
+      },
+      {
+        "step": 2,
+        "value": 0.5
+      }
+    ]
+  },
+  "cce": {
+    "train/logp_abs_diff_mean": [
+      {
+        "step": 0,
+        "value": 0.0011484399437904358
+      },
+      {
+        "step": 1,
+        "value": 0.04072445631027222
+      },
+      {
+        "step": 2,
+        "value": 0.0013651425251737237
+      }
+    ],
+    "rollout/rewards_mean": [
+      {
+        "step": 0,
+        "value": 0.0
+      },
+      {
+        "step": 1,
+        "value": 1.0
+      },
+      {
+        "step": 2,
+        "value": 1.0
+      }
+    ]
+  }
+}

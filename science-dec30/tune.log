@@ -1,0 +1,23 @@
+replay 32 128 64 1 3 168 1258 57.491
+replay 32 128 64 4 3 255 92 8.436
+replay 32 128 64 4 1 255 64 7.094
+forward 32 128 64 4 3 255 36 7.36
+forward 32 128 64 4 1 255 30 6.648
+forward 64 128 32 4 2 255 34 6.258
+forward 64 64 32 4 2 166 0 6.126
+forward 128 64 32 4 2 255 46 6.495
+forward 64 128 64 4 1 40 1694 233.702
+forward 128 128 32 8 2 255 122 8.962
+forward 64 128 32 8 2 196 0 7.171
+forward 128 64 32 8 2 168 0 7.233
+forward 32 128 32 4 2 202 0 6.4
+backward 32 128 64 4 3 OutOfResources out of resource: shared memory, Required: 102400, Hardware limit: 101376. Reducing block sizes or `num_stages`
+backward 32 128 64 4 1 255 26 18.374
+backward 64 128 32 4 2 255 104 18.252
+backward 64 64 32 4 2 255 8 14.147
+backward 128 64 32 4 2 255 98 16.553
+backward 64 128 64 4 1 255 448 31.913
+backward 128 128 32 8 2 255 228 21.925
+backward 64 128 32 8 2 255 56 22.563
+backward 128 64 32 8 2 255 4 17.057
+backward 32 128 32 4 2 255 58 26.557

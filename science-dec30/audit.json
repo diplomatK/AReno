@@ -1,0 +1,122 @@
+[
+  {
+    "run": "new1",
+    "samples": 33,
+    "worker_samples": 18,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "resume1",
+    "samples": 29,
+    "worker_samples": 13,
+    "foreign_samples": 0,
+    "finite_tensors": 392,
+    "changed": 392
+  },
+  {
+    "run": "dense1",
+    "samples": 29,
+    "worker_samples": 13,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "old1",
+    "samples": 31,
+    "worker_samples": 17,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "pre1",
+    "samples": 30,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "pre2",
+    "samples": 31,
+    "worker_samples": 17,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "old2",
+    "samples": 31,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "dense2",
+    "samples": 29,
+    "worker_samples": 14,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "new2",
+    "samples": 31,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "bfnew1",
+    "samples": 31,
+    "worker_samples": 17,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "bfdense1",
+    "samples": 29,
+    "worker_samples": 13,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "pre3",
+    "samples": 32,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "new3",
+    "samples": 31,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "old3",
+    "samples": 31,
+    "worker_samples": 16,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "dense3",
+    "samples": 26,
+    "worker_samples": 12,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "bfdense2",
+    "samples": 28,
+    "worker_samples": 12,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  },
+  {
+    "run": "bfnew2",
+    "samples": 29,
+    "worker_samples": 14,
+    "foreign_samples": 0,
+    "finite_tensors": 392
+  }
+]
